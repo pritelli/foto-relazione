@@ -75,6 +75,7 @@ const toastEl=document.createElement('div');toastEl.className='toast';toastEl.st
 let tT;function toast(m,ms=2600){toastEl.textContent=m;toastEl.style.display='block';clearTimeout(tT);tT=setTimeout(()=>toastEl.style.display='none',ms);}
 const fmtDate=d=>{if(!d)return'';const [y,m,g]=d.split('-');return `${g}/${m}/${y}`;};
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const APP_V='7';
 const slug=s=>(s||'relazione').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-zA-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'relazione';
 
 /* ---------- impostazioni studio ---------- */
@@ -124,7 +125,9 @@ function settings(){
   <label>Riga 3</label><input id="s3" value="${esc(s.line2)}">
   <label>Operatore predefinito</label><input id="s4" value="${esc(s.operator)}">
   <label>Iscrizione albo (compare in intestazione e firma)</label><input id="s5" value="${esc(s.albo)}">
-  <div style="margin-top:14px"><button class="acc" id="sv">Salva</button></div></div>`;
+  <div style="margin-top:14px"><button class="acc" id="sv">Salva</button></div></div>
+  <div class="card"><h2>Aggiornamento app</h2><p class="small">Versione ${APP_V}. Se mancano funzioni nuove, tocca qui: ricarica l'app dall'ultima versione online. Non cancella le relazioni.</p><button class="sec" id="upd">Aggiorna app</button></div>`;
+  $('#upd').onclick=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload();};
   $('#sv').onclick=()=>{putSet({studio:$('#s1').value,line1:$('#s2').value,line2:$('#s3').value,operator:$('#s4').value,albo:$('#s5').value});toast('Salvato');home();};
 }
 

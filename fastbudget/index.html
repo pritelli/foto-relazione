@@ -157,11 +157,11 @@ input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #d4d4d4;
 .addv .hdr .bar{height:40px}.addv .hdr h1{font-size:17px}.addv .seg{margin:0 12px 6px}.addv .seg button{padding:5px 4px;font-size:14px}
 .addv .amtbox{padding:2px 16px 0}.addv .amtbox .a{font-size:30px}.addv .amtbox .e{font-size:18px}
 .addv .grid{padding:4px 8px;gap:0 2px}.addv .cc{gap:1px;padding:2px 0;font-size:11px}.addv .cc .ico{width:32px;height:32px;font-size:16px}.addv .cc span{max-width:90px}
-.addv .chips{padding:5px 12px 0;gap:6px}.addv .chip{padding:5px 10px;font-size:13px}
+.addv .chips{padding:5px 12px 0;gap:6px}.addv .chips.r1{flex-wrap:nowrap}.addv .chips.r1 .chip{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.addv .chip{padding:5px 10px;font-size:13px}
 .addv .notes{padding:5px 12px 0}.addv .notes input{padding:7px 12px;font-size:14px}
 .addv .pbtn{margin:6px 12px 0}.addv .pbtn .chip{padding:6px 10px}
 .addv .main{padding-bottom:8px}
-.addv .pad{grid-template-rows:repeat(4,34px)}.addv .pad button{font-size:18px}.addv .pad .ok b{font-size:20px}
+.addv .pad{grid-template-rows:repeat(4,44px)}.addv .pad button{font-size:24px}.addv .pad .ok b{font-size:26px}
 .thumb{margin:8px 12px 0;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #d4d4d4;border-radius:12px;padding:8px}
 .thumb img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#eee}
 .pbtn{display:flex;gap:8px;margin:8px 12px 0}.pbtn .chip{flex:1;text-align:center;border-radius:12px}
@@ -249,6 +249,7 @@ const accList=()=>[...S.accounts.filter(a=>!a.arch).map(a=>({id:a.id,name:a.name
 const accName=id=>{const a=acc(id);return a?a.name:'—'};
 
 /* ===== viste ===== */
+const dsh=d=>{const t=today();const x=P(d);const w=WD[x.getDay()].slice(0,3);const l=d===t?'Oggi':d===addDays(t,-1)?'Ieri':cap(w)+' '+x.getDate()+' '+MN[x.getMonth()].slice(0,3);return l};
 function vAdd(){
   const ct=E.type==='inc'&&E.refund?'exp':E.type;
   const list=S.cats.filter(c=>c.type===ct);
@@ -260,8 +261,7 @@ function vAdd(){
   h+='<button class="cc" data-a="allcat"><div class="ico" style="background:#9e9e9e">☰</div><span>Tutte…</span></button></div>';
   if(sel&&sel.subs.length){h+='<div class="chips" style="background:#fff;padding-top:0">'+sel.subs.map(s=>'<button class="chip'+(E.sub===s.id?' on':'')+'" data-a="ps" data-id="'+s.id+'">'+esc(s.name)+'</button>').join('')+'</div>'}
   const td=today();
-  h+='<div class="chips"><button class="chip'+(E.date===td?' on':'')+'" data-a="dq" data-v="0">Oggi</button><button class="chip'+(E.date===addDays(td,-1)?' on':'')+'" data-a="dq" data-v="-1">Ieri</button><button class="chip date" data-a="cal">📅 '+esc(cap(dl(E.date)))+'</button></div>';
-  h+='<div class="chips" style="padding-top:2px"><button class="chip" data-a="pacc">'+(isCard(E.acc)?'💳':'🏦')+' Pagamento in: '+esc(accName(E.acc))+'</button>';
+  h+='<div class="chips r1"><button class="chip date" data-a="cal">📅 '+esc(dsh(E.date))+'</button><button class="chip" data-a="pacc">'+(isCard(E.acc)?'💳':'🏦')+' '+esc(accName(E.acc))+'</button>';
   if(!E.editId)h+='<button class="chip'+(E.rec!=='0'?' on':'')+'" data-a="prec">🔁 '+(E.rec==='0'?'Fissa: no':'Fissa · '+FREQ[E.rec])+'</button>';
   h+='</div>';
   if(E.rec!=='0'&&!E.editId)h+='<div class="fixbar">Si ripete in automatico: '+esc(FREQ[E.rec].toLowerCase())+' a partire da '+esc(dl(E.date))+'. Non devi reinserirla; puoi correggere l\'importo di un singolo mese dai Movimenti.</div>';
@@ -672,7 +672,7 @@ A.phatt=()=>$('#pha').click();
 A.phdel=()=>{if(E.photo&&E.photo!==E.origPhoto)PDB.del(E.photo);E.photo=null;render()};
 A.phview=async()=>{if(!E.photo)return;const b=await PDB.get(E.photo);if(!b){toast('Foto non trovata');return}const u=URL.createObjectURL(b);sheet('<div class="shh"><span>Scontrino</span></div><div class="shb" style="background:#111"><img src="'+u+'" style="width:100%;display:block"></div><div class="shf"><button class="btn sec" data-a="x">Chiudi</button></div>','full')};
 
-const APP_V='11';
+const APP_V='12';
 A.upd=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
 /* ===== avvio ===== */
 S=load()||seed();

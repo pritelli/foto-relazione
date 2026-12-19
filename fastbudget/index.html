@@ -154,6 +154,14 @@ input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #d4d4d4;
 .cl small{font-size:10px;line-height:1;white-space:nowrap;min-height:10px}
 .cl .dots{position:absolute;top:3px;right:6px;display:flex;gap:3px;font-size:9px;line-height:1}
 .cl .dots i{width:9px;height:9px;border-radius:50%;display:block}
+.addv .hdr .bar{height:40px}.addv .hdr h1{font-size:17px}.addv .seg{margin:0 12px 6px}.addv .seg button{padding:5px 4px;font-size:14px}
+.addv .amtbox{padding:2px 16px 0}.addv .amtbox .a{font-size:30px}.addv .amtbox .e{font-size:18px}
+.addv .grid{padding:4px 8px;gap:0 2px}.addv .cc{gap:1px;padding:2px 0;font-size:11px}.addv .cc .ico{width:32px;height:32px;font-size:16px}.addv .cc span{max-width:90px}
+.addv .chips{padding:5px 12px 0;gap:6px}.addv .chip{padding:5px 10px;font-size:13px}
+.addv .notes{padding:5px 12px 0}.addv .notes input{padding:7px 12px;font-size:14px}
+.addv .pbtn{margin:6px 12px 0}.addv .pbtn .chip{padding:6px 10px}
+.addv .main{padding-bottom:8px}
+.addv .pad{grid-template-rows:repeat(4,34px)}.addv .pad button{font-size:18px}.addv .pad .ok b{font-size:20px}
 .thumb{margin:8px 12px 0;display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #d4d4d4;border-radius:12px;padding:8px}
 .thumb img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#eee}
 .pbtn{display:flex;gap:8px;margin:8px 12px 0}.pbtn .chip{flex:1;text-align:center;border-radius:12px}
@@ -422,7 +430,7 @@ let sub=null; // 'report' | 'cats'
 function render(){
   const m=$('.main'),st=m?m.scrollTop:0;
   let th='blu';if(tab==='add'&&!sub)th=E.type==='inc'?'inc':'exp';
-  document.body.dataset.t=th;
+  document.body.dataset.t=th;document.body.classList.toggle('addv',tab==='add'&&!sub);
   $('#tc').content=th==='inc'?'#1e4620':th==='exp'?'#7a1b1b':'#1565c0';
   let title,body,right='',under='',pad='';
   if(sub==='bil'){title='Bilancio';body=vBil()}
@@ -664,7 +672,7 @@ A.phatt=()=>$('#pha').click();
 A.phdel=()=>{if(E.photo&&E.photo!==E.origPhoto)PDB.del(E.photo);E.photo=null;render()};
 A.phview=async()=>{if(!E.photo)return;const b=await PDB.get(E.photo);if(!b){toast('Foto non trovata');return}const u=URL.createObjectURL(b);sheet('<div class="shh"><span>Scontrino</span></div><div class="shb" style="background:#111"><img src="'+u+'" style="width:100%;display:block"></div><div class="shf"><button class="btn sec" data-a="x">Chiudi</button></div>','full')};
 
-const APP_V='10';
+const APP_V='11';
 A.upd=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
 /* ===== avvio ===== */
 S=load()||seed();

@@ -54,12 +54,12 @@ input,select{font:inherit;width:100%;padding:11px 12px;border:1px solid #d4d4d4;
 .tg{width:46px;height:26px;border-radius:13px;background:#cfcfcf;position:relative;transition:.15s}
 .tg:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.3)}
 .tg.on{background:var(--h)}.tg.on:after{left:23px}
-.pad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,50px);gap:1px;background:#d9d9d9;border-top:1px solid #d9d9d9}
-.pad button{background:#fff;font-size:24px}
+.pad{flex:none;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,38px);gap:1px;background:#d9d9d9;border-top:1px solid #d9d9d9}
+.pad button{background:#fff;font-size:19px}
 .pad button:active{background:#e8e8e8}
-.pad .ok{grid-column:4;grid-row:2/span 3;background:var(--h);color:#fff;font-size:17px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pad .ok{grid-column:4;grid-row:2/span 3;background:var(--h);color:#fff;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .pad .ok:disabled{opacity:.35}
-.pad .ok b{font-size:30px;line-height:1}
+.pad .ok b{font-size:24px;line-height:1}
 .fixbar{margin:8px 12px 0;padding:8px 12px;border-radius:10px;background:#fff7e0;border:1px solid #f1d98a;font-size:13px}
 .card{background:#fff;border-radius:14px;margin:10px 12px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
 .tot{background:#f4f8fe;text-align:right;font-size:20px;padding:12px 14px}
@@ -258,7 +258,7 @@ function vAdd(){
   h+='</div>';
   if(E.rec!=='0'&&!E.editId)h+='<div class="fixbar">Si ripete in automatico: '+esc(FREQ[E.rec].toLowerCase())+' a partire da '+esc(dl(E.date))+'. Non devi reinserirla; puoi correggere l\'importo di un singolo mese dai Movimenti.</div>';
   if(E.type==='inc')h+='<button class="sw" data-a="refund" style="width:calc(100% - 24px)"><span>È un rimborso?</span><span class="tg'+(E.refund?' on':'')+'"></span></button>';
-  h+='<div class="notes" style="padding-top:10px"><input data-in="payee" placeholder="A (opzionale)" value="'+esc(E.payee||'')+'"></div><div class="notes"><input id="note" data-in="note" placeholder="Note (opzionale)" value="'+esc(E.note)+'"></div>';
+  h+='<div class="notes" style="padding-top:10px"><input data-in="payee" placeholder="A (opzionale)" value="'+esc(E.payee||'')+'"></div>';
   if(E.photo)h+='<div class="thumb"><button data-a="phview"><img id="ph" alt="scontrino"></button><div style="flex:1"><b>Scontrino allegato</b><div class="mut" style="font-size:13px">Tocca la miniatura per ingrandire</div></div><button class="chip" data-a="phdel">Rimuovi</button></div>';
   else if(E.rec==='0')h+='<div class="pbtn"><button class="chip" data-a="phcam">📷 Fotocamera</button><button class="chip" data-a="phatt">📎 Allega</button></div>';
   return h;
@@ -664,7 +664,7 @@ A.phatt=()=>$('#pha').click();
 A.phdel=()=>{if(E.photo&&E.photo!==E.origPhoto)PDB.del(E.photo);E.photo=null;render()};
 A.phview=async()=>{if(!E.photo)return;const b=await PDB.get(E.photo);if(!b){toast('Foto non trovata');return}const u=URL.createObjectURL(b);sheet('<div class="shh"><span>Scontrino</span></div><div class="shb" style="background:#111"><img src="'+u+'" style="width:100%;display:block"></div><div class="shf"><button class="btn sec" data-a="x">Chiudi</button></div>','full')};
 
-const APP_V='9';
+const APP_V='10';
 A.upd=async()=>{try{const rs=await navigator.serviceWorker.getRegistrations();for(const r of rs)await r.unregister();for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()};
 /* ===== avvio ===== */
 S=load()||seed();
